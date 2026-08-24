@@ -1,0 +1,299 @@
+/* ==========================================================
+   THE PROCRASTINATER — retro Desi cinema-poster theme
+   Palette: cream paper, ink, maroon, marigold, peacock teal, gold
+   ========================================================== */
+
+:root{
+  --cream:   #FBF0DA;
+  --card:    #FFF8E7;
+  --ink:     #2B1B12;
+  --maroon:  #A31621;
+  --marigold:#FF9F1C;
+  --teal:    #045C64;
+  --gold:    #D4A017;
+
+  --display: 'Baloo 2', system-ui, sans-serif;
+  --body:    'Poppins', system-ui, sans-serif;
+  --mono:    'Space Mono', 'Courier New', monospace;
+
+  --radius: 14px;
+  --border-thick: 3px solid var(--ink);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(43,27,18,0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
+}
+
+.mono{ font-family: var(--mono); }
+
+a{ color: inherit; }
+
+img, svg{ max-width:100%; display:block; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior:auto !important; }
+}
+
+/* ---------------- Truck-art ticker ---------------- */
+.ticker{
+  background: var(--ink);
+  color: var(--marigold);
+  overflow:hidden;
+  white-space: nowrap;
+  border-bottom: var(--border-thick);
+}
+.ticker__track{
+  display:inline-flex;
+  font-family: var(--mono);
+  font-weight:700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding: 8px 0;
+  animation: ticker-scroll 22s linear infinite;
+}
+.ticker__track span{ padding-right: 0; }
+@keyframes ticker-scroll{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+/* ---------------- Buttons ---------------- */
+.btn{
+  display:inline-block;
+  font-family: var(--display);
+  font-weight:700;
+  font-size: 1rem;
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration:none;
+  border: var(--border-thick);
+  transition: transform 0.15s ease;
+}
+.btn:hover{ transform: translateY(-2px) rotate(-1deg); }
+.btn--maroon{ background: var(--maroon); color: var(--cream); }
+.btn--outline{ background: transparent; color: var(--ink); }
+.btn--gold{ background: var(--gold); color: var(--ink); margin: 32px auto 0; display:block; width: max-content; }
+
+/* ---------------- Hero ---------------- */
+.hero{
+  position: relative;
+  overflow:hidden;
+  padding: 64px 24px 80px;
+  text-align:center;
+  background: linear-gradient(180deg, var(--marigold) 0%, var(--cream) 78%);
+  border-bottom: var(--border-thick);
+}
+.hero__sunburst{
+  position:absolute;
+  top:-40%; left:50%;
+  width: 1400px; height: 1400px;
+  margin-left:-700px;
+  background: repeating-conic-gradient(var(--maroon) 0deg 6deg, transparent 6deg 12deg);
+  opacity: 0.15;
+  border-radius:50%;
+}
+.hero__inner{ position:relative; max-width: 760px; margin:0 auto; }
+.hero__eyebrow{
+  font-family: var(--mono);
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+.hero__title{
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  font-weight:800;
+  line-height: 0.95;
+  margin: 0 0 12px;
+  color: var(--maroon);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.hero__title span{ display:block; color: var(--teal); text-shadow: 4px 4px 0 var(--ink); }
+.hero__tagline{
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.hero__credits{
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--card);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display:inline-block;
+  text-align:left;
+  margin-bottom: 28px;
+}
+.hero__credits p{ margin: 4px 0; }
+.hero__actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+.hero__stamp{
+  position:absolute;
+  top: 24px; right: 4%;
+  transform: rotate(14deg);
+}
+.stamp{
+  border: 4px double var(--maroon);
+  color: var(--maroon);
+  font-family: var(--display);
+  font-weight:800;
+  font-size: 0.85rem;
+  text-align:center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  opacity: 0.85;
+}
+.stamp span{ display:block; }
+
+/* ---------------- Film strip divider ---------------- */
+.film-strip{
+  height: 22px;
+  background: var(--ink);
+  background-image: radial-gradient(circle, var(--cream) 5px, transparent 5.5px);
+  background-size: 26px 22px;
+  background-position: center;
+}
+
+/* ---------------- Sections shared ---------------- */
+.section{ padding: 72px 24px; max-width: 1100px; margin: 0 auto; }
+.section__title{
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--maroon);
+  margin-bottom: 6px;
+}
+.section__title--light{ color: var(--marigold); }
+.section__sub{ margin-bottom: 36px; opacity: 0.8; }
+.section__sub--light{ color: var(--cream); opacity:0.85; }
+
+/* ---------------- About / ID card ---------------- */
+.about{ max-width: 1100px; }
+.about__card{
+  display:grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  background: var(--card);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-top: 32px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.about__card-left{ text-align:center; }
+.about__photo{
+  font-size: 4rem;
+  background: var(--cream);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  padding: 24px 0;
+  margin-bottom: 12px;
+}
+.about__card-right h2{ font-family: var(--display); color: var(--teal); margin-top:0; }
+.about__tags{
+  list-style:none;
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:0; margin: 16px 0 0;
+}
+.about__tags li{
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  background: var(--marigold);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+@media (max-width: 640px){
+  .about__card{ grid-template-columns: 1fr; }
+}
+
+/* ---------------- Projects / tickets ---------------- */
+.tickets{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.ticket{
+  display:flex;
+  text-decoration:none;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  overflow:hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ticket:hover{
+  transform: translate(-2px,-2px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.ticket__stub{
+  background: var(--teal);
+  color: var(--cream);
+  display:flex; align-items:center; justify-content:center;
+  padding: 16px 10px;
+  font-size: 0.7rem;
+  text-align:center;
+  border-right: 3px dashed var(--cream);
+  writing-mode: vertical-rl;
+}
+.ticket__body{ padding: 18px 20px; flex:1; }
+.ticket__no{ font-size: 0.7rem; opacity:0.6; margin:0 0 6px; }
+.ticket__body h3{ font-family: var(--display); margin: 0 0 8px; color: var(--maroon); }
+.ticket__body p{ margin: 0 0 12px; font-size: 0.92rem; }
+.ticket__link{ font-family: var(--mono); font-size: 0.8rem; color: var(--teal); font-weight:700; }
+
+/* ---------------- Instagram section ---------------- */
+.insta{
+  background: var(--ink);
+  color: var(--cream);
+  max-width: none;
+  text-align:center;
+  padding: 72px 24px;
+}
+.insta-mock{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.insta-mock__tile{
+  background: var(--card);
+  color: var(--ink);
+  aspect-ratio: 1;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 2rem;
+  border-radius: 8px;
+}
+.insta-mock__note{ margin-top: 14px; font-size: 0.75rem; opacity: 0.6; }
+
+/* ---------------- Footer ---------------- */
+.footer{
+  text-align:center;
+  padding: 40px 24px 60px;
+}
+.plate{
+  display:inline-block;
+  background: var(--marigold);
+  border: var(--border-thick);
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.footer__links a{ text-decoration:none; font-weight:600; }
+.footer__links span{ margin: 0 8px; opacity: 0.5; }
